@@ -40,6 +40,12 @@ GFX Film LUT Creator 的开发构想源于 GrauArchive/GFX50SII-800T 项目。�
 
 使用者应自行判断并承担使用本软件及其生成文件的风险。在适用法律允许的范围内，开发者不对因使用本软件或其生成文件而导致的相机故障、损坏、数据丢失及相关损失承担责任。本声明不排除法律规定不得免除的责任。
 
+## 相机与风格名称
+
+富士、GFX、REALA ACE、CineStill 等名称仅用于描述机型、兼容性或风格。该实验未经相机或胶片厂商认证。800T 光晕的视觉参考包括 Lomography 社区的[夜间路口](https://www.lomography.com/films/871964831-cinestill-800t/photos/29089377?order=selected)与[高松咖啡店](https://www.lomography.com/films/871964831-cinestill-800t/photos/28358159?order=selected)。这些照片未收录在仓库中，冲洗和扫描也会影响它们的观感。
+
+[富士 GFX50S II 固件页面及许可协议](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx50s-ii/)第 3 条对逆向、反编译和反汇编等行为设有限制。请在获取、处理或分发相关材料前自行确认权利范围。拥有机身或能够下载 DAT 不代表获得上述许可。本项目不代表厂商授予任何固件、图标、色彩资源或基础包的使用权。
+
 ## 使用授权与第三方许可
 
 本项目独立自研部分仅授权个人非商业用途。未经开发者书面许可，不得进行商业使用、收费转售或以二次封装形式收费分发。自研源码暂不公开，法律或适用许可证要求提供的源代码除外。
