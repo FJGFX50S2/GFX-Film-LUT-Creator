@@ -48,4 +48,9 @@ GFX Film LUT Creator 的开发构想源于 GrauArchive/GFX50SII-800T 项目。�
 
 ## 版本发布
 
-正式公开安装文件将通过 [Releases](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases) 提供。目前尚未发布公开安装包。
+**当前公开测试版：v1.0.14（Windows x64）**
+
+- [下载独立 EXE 安装程序](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases/download/v1.0.14/GFX-Film-LUT-Creator-1.0.14-Setup-x64.exe)
+- [查看发布说明及 SHA-256 校验值](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases/tag/v1.0.14)
+
+程序内置运行环境、参考样片、网格及兼容叠加包模板。首次公开测试版本尚需 Windows 实机验收，请谨慎使用。后续版本通过 [Releases](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases) 发布。
