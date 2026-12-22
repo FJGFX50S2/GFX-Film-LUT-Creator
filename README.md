@@ -6,13 +6,14 @@
 
 **[查看 GFX Film LUT Creator 2.0 完整使用说明](USER_GUIDE.md)**
 
-包含 TIFF / CUBE 输入、完整 XP4 拟合、效果预览、三文件封装及相机试用风险说明。2.0 尚待 Windows 与真机验收，安装包尚未公开发布。
+包含 TIFF / CUBE 输入、完整 XP4 拟合、效果预览、三文件封装及相机试用风险说明。2.0.1 已增加可选黑柔 V2。整合版尚待 Windows 与真机验收，安装包尚未公开发布。
 
 ## 功能（2.0）
 
 - 支持 Adobe RGB 16-bit TIFF 网格或兼容 CUBE 风格输入，采用完整 XP4 显影链进行 16³ LUT 拟合与六轮残差修正择优。
 - 提供 PROVIA 参考效果预览、对比／分割视图与拟合色差指标。预览仅供参考，不代表机内实际出图效果。
 - 支持单个自定义胶片色表槽位替换、名称与图标设置，封装前进行完整性检查与 CRC 校验。不提供 HDF 或星芒模拟，保留原有 800T 红色光晕。
+- 可选机内黑柔 V2（2.0.1 起）：默认关闭，开启后所有胶片模拟的清晰度 -4 生效，仅影响最终 JPEG；其他档位及 XP4 拟合不变。[黑柔使用说明](USER_GUIDE.md#六黑柔-v2可选201-起)。
 - 本地运行、离线增量升级、运行日志。
 
 ## 项目缘起与致谢
@@ -21,7 +22,7 @@
 
 GFX Film LUT Creator 的开发构想源于 GrauArchive/GFX50SII-800T 项目。受该项目为 GFX 50S II 扩展胶片模拟功能的启发，我们希望进一步降低自定义胶片色彩制作与封装的使用门槛，因此独立开发了本工具。
 
-感谢上游作者的研究与贡献。本工具的封装功能基于该项目的 **R23 RC1** 叠加包兼容机制开展研究与开发。本项目并非上游官方发行版本，也与 Fujifilm 官方无关。请同时阅读上游的[来源与许可说明](https://github.com/GrauArchive/GFX50SII-800T/blob/main/NOTICE.md)及[发布说明](https://github.com/GrauArchive/GFX50SII-800T/blob/main/RELEASE.md)。
+感谢上游作者的研究与贡献。黑柔 V2 的清晰度处理思路参考 [joker08267/gfx100s-digital-crop-af](https://github.com/joker08267/gfx100s-digital-crop-af)（GPL-2.0-only）。独立 V2 实验包已完成实拍对照，整合版仍待验收；不宣称等同物理 1/2 黑柔镜。本工具的封装功能基于该项目的 **R23 RC1** 叠加包兼容机制开展研究与开发。本项目并非上游官方发行版本，也与 Fujifilm 官方无关。请同时阅读上游的[来源与许可说明](https://github.com/GrauArchive/GFX50SII-800T/blob/main/NOTICE.md)及[发布说明](https://github.com/GrauArchive/GFX50SII-800T/blob/main/RELEASE.md)。
 
 > [!WARNING]
 > **相机适用范围：Fujifilm GFX 50S II，原厂固件 V2.12，基于 R23 RC1 兼容叠加包。本项目生成的相机叠加包不适用于其他机型或固件版本，请勿混用。**
@@ -60,6 +61,6 @@ GFX Film LUT Creator 的开发构想源于 GrauArchive/GFX50SII-800T 项目。�
 
 ## 版本发布
 
-**2.0.0 待验收，尚未公开提供安装包。**
+**2.0.1 待整合验收，尚未公开提供安装包。**
 
 历史 [v1.0.14 测试版](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases/tag/v1.0.14) 安装包此前已下架。后续版本通过 [Releases](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases) 发布，请以实际附件及版本说明为准。
