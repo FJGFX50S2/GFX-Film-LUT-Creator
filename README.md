@@ -2,11 +2,17 @@
 
 一款个人独立开发的离线胶片色彩制作与 LUT 封装工具。
 
-## 功能
+## 使用教程
 
-- 将 Lightroom 普通 XMP 调色预设或创意配置经 16-bit TIFF 网格显影后的结果转换为 16³ / 33³ CUBE。
+**[查看 GFX Film LUT Creator 2.0 完整使用说明](USER_GUIDE.md)**
+
+包含 TIFF / CUBE 输入、完整 XP4 拟合、效果预览、三文件封装及相机试用风险说明。2.0 尚待 Windows 与真机验收，安装包尚未公开发布。
+
+## 功能（2.0）
+
+- 支持 Adobe RGB 16-bit TIFF 网格或兼容 CUBE 风格输入，采用完整 XP4 显影链进行 16³ LUT 拟合与六轮残差修正择优。
 - 提供 PROVIA 参考效果预览、对比／分割视图与拟合色差指标。预览仅供参考，不代表机内实际出图效果。
-- 支持兼容叠加包的自定义胶片名称、图标与光效设置，封装前进行完整性检查与 CRC 校验。
+- 支持单个自定义胶片色表槽位替换、名称与图标设置，封装前进行完整性检查与 CRC 校验。不提供 HDF 或星芒模拟，保留原有 800T 红色光晕。
 - 本地运行、离线增量升级、运行日志。
 
 ## 项目缘起与致谢
@@ -54,9 +60,6 @@ GFX Film LUT Creator 的开发构想源于 GrauArchive/GFX50SII-800T 项目。�
 
 ## 版本发布
 
-**当前公开测试版：v1.0.14（Windows x64）**
+**2.0.0 待验收，尚未公开提供安装包。**
 
-- [下载独立 EXE 安装程序](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases/download/v1.0.14/GFX-Film-LUT-Creator-1.0.14-Setup-x64.exe)
-- [查看发布说明及 SHA-256 校验值](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases/tag/v1.0.14)
-
-程序内置运行环境、参考样片、网格及兼容叠加包模板。首次公开测试版本尚需 Windows 实机验收，请谨慎使用。后续版本通过 [Releases](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases) 发布。
+历史 [v1.0.14 测试版](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases/tag/v1.0.14) 安装包此前已下架。后续版本通过 [Releases](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases) 发布，请以实际附件及版本说明为准。
