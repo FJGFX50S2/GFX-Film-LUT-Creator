@@ -1,31 +1,23 @@
 # GFX Film LUT Creator
 
-一款个人独立开发的离线胶片色彩制作与 LUT 封装工具。
+一款个人独立开发的离线胶片色彩制作与 LUT 封装工具，针对 Fujifilm GFX 50S II。
 
-## 使用教程
+## 最新构建 AI 提示词（2.0.11）
 
-**[查看 GFX Film LUT Creator 2.0 完整使用说明](USER_GUIDE.md)**
+**[查看完整构建提示词 / Build Prompt](BUILD_PROMPT.md)**
 
-包含 TIFF / CUBE 输入、完整 XP4 拟合、效果预览、三文件封装及相机试用风险说明。2.0.1 已增加可选黑柔 V2。整合版尚待 Windows 与真机验收，安装包尚未公开发布。
+本仓库现以 2.0.11 的构建提示词为准。将文档交给 Codex 或其他 AI 编程工具，可按照规格独立实现软件功能与验证流程，包括完整 XP4 显影链、六轮残差择优、效果预览、可选特效、兼容封装和安装构建。
 
-## 功能（2.0）
-
-- 支持 Adobe RGB 16-bit TIFF 网格或兼容 CUBE 风格输入，采用完整 XP4 显影链进行 16³ LUT 拟合与六轮残差修正择优。
-- 提供 PROVIA 参考效果预览、对比／分割视图与拟合色差指标。预览仅供参考，不代表机内实际出图效果。
-- 支持单个自定义胶片色表槽位替换、名称与图标设置，封装前进行完整性检查与 CRC 校验。不提供 HDF 或星芒模拟，保留原有 800T 红色光晕。
-- 可选机内黑柔 V2（2.0.1 起）：默认关闭，开启后所有胶片模拟的清晰度 -4 生效，仅影响最终 JPEG；其他档位及 XP4 拟合不变。[黑柔使用说明](USER_GUIDE.md#六黑柔-v2可选201-起)。
-- 本地运行、离线增量升级、运行日志。
+本次仅公开构建提示词，不提供 EXE、私有源码、原厂固件或标定资源。提示词不是原版源码；独立实现需要合法取得的标定数据及 R23 基准模板，不能保证生成与原版字节一致的 EXE 或可直接上机的叠加包。
 
 ## 项目缘起与致谢
 
 **上游项目：[GrauArchive/GFX50SII-800T](https://github.com/GrauArchive/GFX50SII-800T)**
 
-GFX Film LUT Creator 的开发构想源于 GrauArchive/GFX50SII-800T 项目。受该项目为 GFX 50S II 扩展胶片模拟功能的启发，我们希望进一步降低自定义胶片色彩制作与封装的使用门槛，因此独立开发了本工具。
-
-感谢上游作者的研究与贡献。黑柔 V2 的清晰度处理思路参考 [joker08267/gfx100s-digital-crop-af](https://github.com/joker08267/gfx100s-digital-crop-af)（GPL-2.0-only）。独立 V2 实验包已完成实拍对照，整合版仍待验收；不宣称等同物理 1/2 黑柔镜。本工具的封装功能基于该项目的 **R23 RC1** 叠加包兼容机制开展研究与开发。本项目并非上游官方发行版本，也与 Fujifilm 官方无关。请同时阅读上游的[来源与许可说明](https://github.com/GrauArchive/GFX50SII-800T/blob/main/NOTICE.md)及[发布说明](https://github.com/GrauArchive/GFX50SII-800T/blob/main/RELEASE.md)。
+项目源于上游为 GFX 50S II 扩展胶片模拟功能的研究，希望降低自定义胶片色彩制作与封装的门槛。感谢上游作者与相关公开研究的贡献。其他研究来源及许可要求详见 [构建提示词](BUILD_PROMPT.md#9-公开参考资料) 和上游 [来源与许可说明](https://github.com/GrauArchive/GFX50SII-800T/blob/main/NOTICE.md)。
 
 > [!WARNING]
-> **相机适用范围：Fujifilm GFX 50S II，原厂固件 V2.12，基于 R23 RC1 兼容叠加包。本项目生成的相机叠加包不适用于其他机型或固件版本，请勿混用。**
+> **适用范围：Fujifilm GFX 50S II，原厂固件 V2.12，基于 R23 RC1 兼容叠加包。其他机型及固件版本不适用，请勿混用。**
 
 ## 使用须知与免责声明
 
@@ -33,25 +25,15 @@ GFX Film LUT Creator 的开发构想源于 GrauArchive/GFX50SII-800T 项目。�
 
 本软件为个人独立开发项目，并非 Fujifilm（富士胶片）官方软件，与富士官方不存在隶属、授权、合作或认可关系。相关品牌和产品名称仅用于说明兼容对象。
 
-### 二、适用机型与固件版本
-
-本项目生成的相机叠加包仅针对 **Fujifilm GFX 50S II，原厂固件 V2.12，基于 R23 RC1 兼容叠加包开发。其他机型及固件版本不适用，请勿混用。**
-
-### 三、使用风险
+### 二、使用风险
 
 本软件及其生成的文件按现状提供。使用第三方扩展可能造成相机启动异常、黑屏、功能失效、数据丢失或其他损坏，也可能影响官方保修。离线校验通过不代表真机运行安全。
 
 请自行确认机型、固件版本及使用条件，妥善备份原始文件，充分了解风险后谨慎使用。本软件不会自动写入相机或 SD 卡。
 
-### 四、责任声明
+### 三、责任声明
 
 使用者应自行判断并承担使用本软件及其生成文件的风险。在适用法律允许的范围内，开发者不对因使用本软件或其生成文件而导致的相机故障、损坏、数据丢失及相关损失承担责任。本声明不排除法律规定不得免除的责任。
-
-## 相机与风格名称
-
-富士、GFX、REALA ACE、CineStill 等名称仅用于描述机型、兼容性或风格。该实验未经相机或胶片厂商认证。800T 光晕的视觉参考包括 Lomography 社区的[夜间路口](https://www.lomography.com/films/871964831-cinestill-800t/photos/29089377?order=selected)与[高松咖啡店](https://www.lomography.com/films/871964831-cinestill-800t/photos/28358159?order=selected)。这些照片未收录在仓库中，冲洗和扫描也会影响它们的观感。
-
-[富士 GFX50S II 固件页面及许可协议](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx50s-ii/)第 3 条对逆向、反编译和反汇编等行为设有限制。请在获取、处理或分发相关材料前自行确认权利范围。拥有机身或能够下载 DAT 不代表获得上述许可。本项目不代表厂商授予任何固件、图标、色彩资源或基础包的使用权。
 
 ## 使用授权与第三方许可
 
@@ -59,8 +41,4 @@ GFX Film LUT Creator 的开发构想源于 GrauArchive/GFX50SII-800T 项目。�
 
 各上游及第三方组件仍遵循各自适用的许可，上述限制不适用于其原有许可证已授予的权利。本仓库不代表任何第三方授予原厂固件、图标、色彩资源或基础叠加包的分发权利。
 
-## 版本发布
-
-**2.0.1 待整合验收，尚未公开提供安装包。**
-
-历史 [v1.0.14 测试版](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases/tag/v1.0.14) 安装包此前已下架。后续版本通过 [Releases](https://github.com/RENSHENBIN1983/GFX-Film-LUT-Creator/releases) 发布，请以实际附件及版本说明为准。
+[富士 GFX50S II 固件页面及许可协议](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx50s-ii/)对逆向、反编译和反汇编等行为设有限制。请在获取、处理或分发相关材料前自行确认权利范围。拥有机身或能够下载 DAT 不代表获得上述许可。
