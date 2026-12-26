@@ -2,6 +2,10 @@
 
 > 供 Codex 等编程工具恢复、独立实现和验证。只适用于 FUJIFILM GFX 50S II 原厂 V2.12。原创文档按 CC BY-NC-SA 4.0；源码及第三方各自授权，见 [README](../README.md) 和 [source/README.md](source/README.md)。
 
+## 必做第一步：自行获取原厂 DAT，再交给 Codex
+
+**本项目不提供原厂 DAT。** 请机主自行进入[富士官网 GFX 50S II 固件页面](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx50s-ii/)，按适用许可获取指定原厂 V2.12 `GXUP0005.DAT`，保存本地后把路径或合法本地文件交给 Codex；另提供合法匹配的旧 R23 RC1 构建资料。不能让 Codex 从本仓库下载不存在的 OEM 文件，也不能用其他机型/固件替换。完整哈希见第1节，未核对则停止。
+
 ## 0. 交付目标、已验证范围与不能承诺的部分
 
 需要在隔离的本地工程中实现相机端 SD 双启动、独立 GFXLUT v2 色彩库及以下默认功能；只有通过静态校验、受控 ARM、原生模拟、机主独立真机确认，才能把构建物称为该机型的可用候选。
@@ -38,21 +42,22 @@
 
 ## 3. 模块开发顺序与真实源码／缺口
 
-以 [source/README.md](source/README.md) 的实际源码路径为准。下表为历史实施顺序。源码中的相对文件名按原阶段保留，执行前把**合法**本地输入放到独立工作目录中；不要将历史脚本放在同一个目录同时运行。输入缺失必须独立实现并重新测试，而不是用随机或空白数据绕过断言。
+以 [source/README.md](source/README.md) 的实际源码路径为准。新增的[效果依赖实际源码](source/effects/README.md) 包括独立边框日期、历史几何守卫及 A12S2 路由、单独 GPL 黑柔构建器和早期独立漏光原型。黑柔396B模块已重新编译并验证与稳定版对应范围逐字节相同；宿主边框日期21组、独立历史漏光240组通过护栏检查，不等于完整相机验证。下表为历史实施顺序。源码中的相对文件名按原阶段保留，执行前把**合法**本地输入放到独立工作目录中；不要将历史脚本放在同一个目录同时运行。输入缺失必须独立实现并重新测试，而不是用随机或空白数据绕过断言。
 
 | 阶段 | 独立模块与真实源码 | 数据边界及校验 |
 |---|---|---|
-| A07 独立色彩库 | `source/a07/build_a07_core.py`、`build_a07_sd.py`、`boot_scan_build_alt_stage.py`；保留编号文件路径与原厂事务流程 | 需要合法原厂、R23、历史 A06 RAM，以及用户自己合法取得的资源映射/图标/文本元数据，旧测试 seed LUT 不分发；原历史 seed SHA256 d942ebcda1bf352bf2bd339069ccad3a9674d47ba0e941dfc358738c65841ffd。使用自己生成的 identity seed 会改变目标，属于独立候选，不再声称匹配旧最终 hash。 |
-| A08 边框 | `source/a08/build_a08.py` | 需要原有边框实现及旧 no-effects 参考；独立重写只针对已有协议的 L4:3 JPEG，横竖自适应、黑色120风格，不修改RAW。旧引擎不分发。 |
-| A09 日期、黑柔、红色漏光 | `source/a09/build_date_bm.py`、`build_a09.py` | 历史 A08 目标 RAM SHA 20d870855b6fc621c5d66ef8beb6c1b0294661a719646df3ab97b736fed3e7f1；依赖合法旧效果模块和受限私有光学拓扑、响应表/ELF，需独立替代。日期使用拍摄日期和正确方向；黑柔仅清晰度-4；漏光只有红色、柔边及受保护区域。精确算法或全部像素匹配未公开保证。 |
+| A03–A06 原生菜单 | [source/menu_bootstrap/build_menu_a06.py](source/menu_bootstrap/build_menu_a06.py) | 提供原生ID、漏光父子菜单、返回焦点和缓存历史构建链；使用合法本地 A02 RAM 运行，实际四个阶段 SHA-256 全部与历史一致。A03 不再依赖旧特效镜像，菜单描述符由源码自建。仍需先从合法原厂 DAT/R23 重建 A02。 |
+| A07 独立色彩库 | `source/a07/build_a07_core.py`、`build_a07_sd.py`、`boot_scan_build_alt_stage.py`；保留编号文件路径与原厂事务流程 | 需要合法原厂、R23、按上列已验证链重建 A06 RAM，以及用户自己合法取得的资源映射/图标/文本元数据，旧测试 seed LUT 不分发；原历史 seed SHA256 d942ebcda1bf352bf2bd339069ccad3a9674d47ba0e941dfc358738c65841ffd。使用自己生成的 identity seed 会改变目标，属于独立候选，不再声称匹配旧最终 hash。 |
+| A08 边框 | `source/a08/build_a08.py` | 已补充项目原始边框/日期 C、字体掩模、链接布局及早期 Stage2 构建源码，见 `source/effects/border/` 和 `stage2_*`。旧 no-effects 和阶段镜像仍由合法本地重建；支持已验收 L4:3 JPEG、横竖自适应、黑色120风格，不修改RAW。 |
+| A09 日期、黑柔、红色漏光 | `source/a09/build_date_bm.py`、`build_a09.py` | 历史 A08 目标 RAM SHA 20d870855b6fc621c5d66ef8beb6c1b0294661a719646df3ab97b736fed3e7f1；已补充项目原始日期/边框和旧管线守卫源码、GPL-2.0-only 黑柔模块独立构建器（396B已精确复核）。现行漏光的第三方衍生引擎、响应表/ELF受其他机型原项目授权限制，不分发；已补充独立历史 GFX 漏光原型和替代方向，需重新完成稳定效果验证。日期使用拍摄日期和正确方向；黑柔仅清晰度-4；漏光只有红色、柔边及受保护区域。 |
 | A11 固定未压缩启动 | `source/a11/` | 使用合法 R23 头部/原厂恢复链，独立差分 gate；禁止将压缩启动实验混入。|
-| A12 菜单/缓存 | `source/a12/menu_root.py` | 历史菜单位置参考；漏光缓存区域和实际JPEG写出仍须验收。 |
+| A12 菜单/缓存 | `source/a12/menu_root.py` | 历史菜单位置参考；补充 `source/effects/a12*` 的回退、弹窗焦点、A12S2真实调用路径源脚本。漏光缓存区域和实际JPEG写出仍须验收。 |
 | A12U 用户设置 | `source/a12u/user_settings.py`、`pack.py` | 接续独立恢复的 A12S2 与旧一级菜单 helper；旧 A12S2 RAM SHA 22063ad8239d72a9461398ae9cd7cdd5777544d133f72091d68145770f6fda43，目标 A12U RAM SHA 3034be74c04a579a6fa2676c041a30e1de7032e8ab27b237d33119927c4828a5。 |
 | IQ 快捷与 FN | `source/shortcuts/build_iq.py`、`fix_fn.py`、`build_exit.py`，各 `pack_*.py` | IQ 先生成历史带开关版本；再按实际 FN 描述符 0x150ED04、原厂事件路径修正 FN，区分普通胶片模拟，确认与取消、父菜单退出不互相污染。历史 IQ RAM b01f2726be9d5145f3091bce1c00c21436ae9aef3cfb928d78eb1bb8f9fb8cf0；FN 修复 RAM 5fd554181bd33c0efa9d1f5bedd5ee62186fd6a10171fe13a4a70f2e6c95ef1c；FN 退出 RAM e3d725ce695ecb965546e657d556237e5459565400897f86ca895785224e195f。 |
 | 银盐颗粒 | `source/grain/build_grain_menu.py`、`link_native_grain.py`、`pack_trial.py` | 复用原厂颗粒参数管线，菜单关/细柔/电影/粗粒/重度，独立状态，默认关。公开的 fit-parameters.json 仅为本项目独立研究拟合出的四档终端参数（small、large、knots、coefficients），不含原厂表、原始样片或目标/实测校准数据。按 link_native_grain.py 期望的本地 ../grain-reuse/native-fit-results.json 路径复制后运行；底包参数128B与公开参数编组实测完全一致。Q7空间系数使用源码明确写出的历史小/大参数；独立新算法需要重新验证。 |
 | 最终 LT 固定开启、黑柔60% | [rebuild_a12u.py](rebuild_a12u.py) | 移除旧 LT 开关、保护普通菜单与状态、将既有黑柔响应从中调50%平滑增至最高亮区60%。基于指定前一配对实际逐字节重建成功，见第4节。|
 
-面向新实现时，[BUILD_PROMPT 第8A节](../BUILD_PROMPT.md#8a-底包独立构建流程给-codex-的第二阶段工程任务) 给出历史资源布局和受控写入/回退要求；本次源码中另外提供了项目实际注入逻辑。**没有合法历史效果镜像、A06/A12S2阶段输入等资源时，这条从DAT和R23到整套历史A12U的链尚不闭合。** 如果你要的是功能等效的新底包，可从公开规格独立生成 identity seed、独立实现光学曲线及参数、编译自己的资源和模块，再重复静态/ARM/原生/真机四级验收；不能以历史目标哈希替代真实新构建结果。这个独立方案尚未验证到直接上机。
+面向新实现时，[BUILD_PROMPT 第8A节](../BUILD_PROMPT.md#8a-底包独立构建流程给-codex-的第二阶段工程任务) 给出历史资源布局和受控写入/回退要求；本次源码中另外提供了项目实际注入逻辑。**没有合法 A02、历史效果资源、A12S2阶段输入等资源时，这条从DAT和R23到整套历史A12U的链尚不闭合。** 如果你要的是功能等效的新底包，可从公开规格独立生成 identity seed、独立实现光学曲线及参数、编译自己的资源和模块，再重复静态/ARM/原生/真机四级验收；不能以历史目标哈希替代真实新构建结果。这个独立方案尚未验证到直接上机。
 
 ## 4. 实际已验证的精确局部构建器
 
