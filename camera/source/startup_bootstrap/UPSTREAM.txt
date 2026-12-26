@@ -1,0 +1,2 @@
+100S compact packing and loader: https://github.com/xlxsui/gfx100s-firmware/tree/a9fa3772e30668c536f64504c5a808e003097703
+FujiMod fixed GPL-2.0-only loader from https://github.com/justjake/fujimod/tree/ceeedba2bed2489fcaef7bc3927ed3ede88869a0

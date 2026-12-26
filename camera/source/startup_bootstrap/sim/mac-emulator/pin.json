@@ -1,0 +1,7 @@
+{
+  "upstream": "https://github.com/justjake/fujimod.git",
+  "commit": "093d258828ea5d9e388f7f08c9e5d95a998b2b00",
+  "files": {
+    "catalog/firmware/gfx50s2/2.12/application-startup.generated.json": "44179fb9b299e5be1ef0954e6422d3dfccd0064284285e895a7c94d1dc88ab12"
+  }
+}

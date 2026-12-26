@@ -25,6 +25,8 @@
 
 ## 2. 原厂恢复、未压缩差分及封装
 
+已补充 [A01/A02 历史启动构建链](source/startup_bootstrap/README.md)：使用机主合法本地 DAT、精确历史 R23 原始包、固定上游 loader/packing 与 FujiMod catalog，实际重新运行全部六个 A01 输出与 A02 双文件，SHA-256 均与历史输出一致。A02 工作 RAM SHA256 `d0dd50c36262bda1da5dba5fe10f61191d8fb2b95e77bb1dc696fc890f9d34bd`，直接作为 A03–A06 公开构建链的校验输入。历史 A01/A02 文件不是当前最终 A12U（其底包后来切换到 A11 未压缩差分）；不得直接将旧阶段部署上机。DAT 本身不能产生历史 R23 额外依赖。
+
 详见原 [BUILD_PROMPT.md 第8A节](../BUILD_PROMPT.md#8a-底包独立构建流程给-codex-的第二阶段工程任务)；这里把可公开的真实源码入口与最新校验值对齐。
 
 1. 核对官方 DAT，逐字节解码 XOR 0xff，再从 0x274 开始作为受控模拟的原厂存储。在合法旧 R23 的低地址stage中，原厂内部读取/校验/解码先恢复原厂所需数据；不能只在宿主上伪造已覆盖的目标镜像。受控 ARM 在同一实例运行真实 SD 入口、读取原厂内容、恢复差分，核对正常化 base 为 69,451,776 B，SHA256 `693ec9576a2f5dd7579699d32606d3b9e309c09e9cae553d07329df2afa5042d`。不得公开原厂镜像。
@@ -46,7 +48,7 @@
 
 | 阶段 | 独立模块与真实源码 | 数据边界及校验 |
 |---|---|---|
-| A03–A06 原生菜单 | [source/menu_bootstrap/build_menu_a06.py](source/menu_bootstrap/build_menu_a06.py) | 提供原生ID、漏光父子菜单、返回焦点和缓存历史构建链；使用合法本地 A02 RAM 运行，实际四个阶段 SHA-256 全部与历史一致。A03 不再依赖旧特效镜像，菜单描述符由源码自建。仍需先从合法原厂 DAT/R23 重建 A02。 |
+| A03–A06 原生菜单 | [source/menu_bootstrap/build_menu_a06.py](source/menu_bootstrap/build_menu_a06.py) | 提供原生ID、漏光父子菜单、返回焦点和缓存历史构建链；使用合法本地 A02 RAM 运行，实际四个阶段 SHA-256 全部与历史一致。A03 不再依赖旧特效镜像，菜单描述符由源码自建。先按 [startup_bootstrap](source/startup_bootstrap/README.md) 用合法 DAT/R23 与固定上游资料重建 A02；本次路径已实际桌面重跑。 |
 | A07 独立色彩库 | `source/a07/build_a07_core.py`、`build_a07_sd.py`、`boot_scan_build_alt_stage.py`；保留编号文件路径与原厂事务流程 | 需要合法原厂、R23、按上列已验证链重建 A06 RAM，以及用户自己合法取得的资源映射/图标/文本元数据，旧测试 seed LUT 不分发；原历史 seed SHA256 d942ebcda1bf352bf2bd339069ccad3a9674d47ba0e941dfc358738c65841ffd。使用自己生成的 identity seed 会改变目标，属于独立候选，不再声称匹配旧最终 hash。 |
 | A08 边框 | `source/a08/build_a08.py` | 已补充项目原始边框/日期 C、字体掩模、链接布局及早期 Stage2 构建源码，见 `source/effects/border/` 和 `stage2_*`。旧 no-effects 和阶段镜像仍由合法本地重建；支持已验收 L4:3 JPEG、横竖自适应、黑色120风格，不修改RAW。 |
 | A09 日期、黑柔、红色漏光 | `source/a09/build_date_bm.py`、`build_a09.py` | 历史 A08 目标 RAM SHA 20d870855b6fc621c5d66ef8beb6c1b0294661a719646df3ab97b736fed3e7f1；已补充项目原始日期/边框和旧管线守卫源码、GPL-2.0-only 黑柔模块独立构建器（396B已精确复核）。现行漏光的第三方衍生引擎、响应表/ELF受其他机型原项目授权限制，不分发；已补充独立历史 GFX 漏光原型和替代方向，需重新完成稳定效果验证。日期使用拍摄日期和正确方向；黑柔仅清晰度-4；漏光只有红色、柔边及受保护区域。 |

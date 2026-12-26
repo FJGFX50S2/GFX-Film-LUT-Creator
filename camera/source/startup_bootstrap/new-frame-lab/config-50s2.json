@@ -1,0 +1,21 @@
+{
+  "setup": {
+    "dat_offset": 628,
+    "active_size": 31712,
+    "slot_size": 131072,
+    "flash_aperture": 4026531840,
+    "code_offset": 2048,
+    "code_size": 6816,
+    "continuation_offset": 31552,
+    "continuation_address": 4026563392,
+    "linked_sram_base": 4293984256
+  },
+  "file_api": {
+    "mount": 4293927888,
+    "open": 4293928064,
+    "read": 4293928420,
+    "close": 4293928920,
+    "load_address": 4293984256,
+    "workspace": 4294103040
+  }
+}

@@ -4,7 +4,7 @@
 
 ## 自行获取原厂 DAT（交给 Codex 前的必做步骤）
 
-请机主自己从 [富士官方 GFX 50S II 固件页面](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx50s-ii/) 合法获取 **V2.12 `GXUP0005.DAT`**，保存本地并把文件或路径提供给 Codex；另准备合法匹配的旧 R23 RC1。文件长度和 SHA256、补充构建源文件见 [最新底包构建指南](camera/BUILD_A12U.md)。本仓库不会提供原厂 DAT、可直接上机的混合 BIN、EXE 或实际 LUT。
+请机主自己从 [富士官方 GFX 50S II 固件页面](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx50s-ii/) 合法获取 **V2.12 `GXUP0005.DAT`**，保存本地并把文件或路径提供给 Codex；另准备合法匹配的旧 R23 RC1。已使用合法本地 DAT、匹配历史 R23 和固定上游构建资料实际重跑 A01/A02，输出哈希一致；接续 A03–A06 四阶段同样逐字节复现。仍不代表最终 A12U 全链重建完成。文件长度和 SHA256、补充构建源文件见 [最新底包构建指南](camera/BUILD_A12U.md)。本仓库不会提供原厂 DAT、可直接上机的混合 BIN、EXE 或实际 LUT。
 
 ## 2026-12-26：A12U 机身稳定基线补充
 
@@ -17,6 +17,7 @@
 **[查看新增功能与胶片库流程演进](docs/A12U-2026-12-26.md)**  
 **[查看默认底包 AI 构建任务与真实源代码](camera/BUILD_A12U.md)**  
 **[查看独立色彩库格式源码摘录](examples/gfxlut_v2.py)**  
+**[查看 A01/A02 本地历史启动构建链](camera/source/startup_bootstrap/README.md)**  
 **[查看 A03–A06 原生菜单完整阶段重建链](camera/source/menu_bootstrap/README.md)**  
 **[查看补充实际效果模块、历史构建依赖与本地验证](camera/source/effects/README.md)**
 
