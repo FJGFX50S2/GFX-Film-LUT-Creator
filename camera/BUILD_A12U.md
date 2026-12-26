@@ -4,7 +4,11 @@
 
 ## 必做第一步：自行获取原厂 DAT，再交给 Codex
 
-**本项目不提供原厂 DAT。** 请机主自行进入[富士官网 GFX 50S II 固件页面](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx50s-ii/)，按适用许可获取指定原厂 V2.12 `GXUP0005.DAT`，保存本地后把路径或合法本地文件交给 Codex；另提供合法匹配的旧 R23 RC1 构建资料。不能让 Codex 从本仓库下载不存在的 OEM 文件，也不能用其他机型/固件替换。完整哈希见第1节，未核对则停止。
+**本项目不提供原厂 DAT。** 只有确认本次研究以及向第三方提供文件具备合法权利依据时，才请机主自行进入[富士官网 GFX 50S II 固件页面](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx50s-ii/)，按适用许可获取指定原厂 V2.12 `GXUP0005.DAT`，阅读下载条款并保存本地后，把允许提供的路径或合法本地文件及授权操作范围交给 Codex；另提供合法匹配的旧 R23 RC1 构建资料。不能让 Codex 从本仓库下载不存在的 OEM 文件，也不能用其他机型/固件替换。完整哈希见第1节；权限或哈希未核对则停止相机端任务。
+
+**原厂权利和 AI 执行前置条件（2026-12-26 核对）**：本项目研究资料仅用于适用法律及相关条款允许的技术学习和验证。富士官方 [GFX50S II 固件许可协议](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx50s-ii/) 第1条保留固件版权等专有权利，第3条对自行或委托第三方逆向、反编译、反汇编设有限制。合法下载不等于获准开展上述操作；机主的交付指示、拥有相机、可访问文件或公开哈希也不构成该权限。只有确认具备适用许可、权利人授权或依法可适用的其他权利依据时，才把合法的本地文件及所允许的操作范围交给 Codex；否则停止涉及原厂或受限第三方输入的工作，可继续无原厂数据的桌面工具、独立格式与合成测试。禁止设法绕过许可、访问控制或版本／完整性检查，不从非授权来源寻找、复制或重新分发受限代码、固件和素材。不得上传 DAT、原厂提取资源、混合 BIN、私有 LUT、标定或密钥到公开仓库；不得自动写 SD 卡、相机持久存储或刷机。具体法律适用需根据所在地、实际行为与权利依据判断，本项目不作法律合规保证。
+
+本项目不获 FUJIFILM 官方授权或背书，机型与风格名称仅作兼容性说明。完整[免责声明与安全使用](../README.md#免责声明与安全使用)同样适用于本任务。
 
 ## 0. 交付目标、已验证范围与不能承诺的部分
 
@@ -16,8 +20,8 @@
 
 ## 1. 本地输入和出处核查
 
-1. 用户依法取得原厂 V2.12 `GXUP0005.DAT`，50,197,040 B，SHA256 `550b683473d6d6d54b18bd7c8c94aaa022bc6dda99c451ad790e1c211a104c29`，来源为[富士官网](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx50s-ii/)。
-2. 合法取得或按适用许可自行重建匹配旧 R23 RC1，来源 [GrauArchive/GFX50SII-800T](https://github.com/GrauArchive/GFX50SII-800T)；参考历史原版ZIP 274078 B，SHA256 `cc7dc8d13b5ce8aa595e994d3461afb90dbc6b92d3e5eacf9790ce2cdc463392`，其 FFINIT SHA256 `065879ba0e6a04d76d4c41367d4e00f9a772808361ca4c5d17905ffbea602000`。旧 R23 只作本地构建输入，不作为新底包，也不把旧 FFMOD.CFG 放入新部署目录。
+1. 在完成最前面的权限检查后，用户按富士官网下载条款自行取得原厂 V2.12 `GXUP0005.DAT`，50,197,040 B，SHA256 `550b683473d6d6d54b18bd7c8c94aaa022bc6dda99c451ad790e1c211a104c29`，来源为[富士官网](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx50s-ii/)。
+2. 仅在具备适用许可及所需组件的合法使用/分析权限时，取得或自行重建匹配旧 R23 RC1；来源 [GrauArchive/GFX50SII-800T](https://github.com/GrauArchive/GFX50SII-800T)；参考历史原版ZIP 274078 B，SHA256 `cc7dc8d13b5ce8aa595e994d3461afb90dbc6b92d3e5eacf9790ce2cdc463392`，其 FFINIT SHA256 `065879ba0e6a04d76d4c41367d4e00f9a772808361ca4c5d17905ffbea602000`。旧 R23 只作本地构建输入，不作为新底包，也不把旧 FFMOD.CFG 放入新部署目录。
 3. R23 的 SD 加载器历史参考是 [FujiMod 固定提交](https://github.com/justjake/fujimod/tree/ceeedba2bed2489fcaef7bc3927ed3ede88869a0) 和 [GFX100S 固定提交](https://github.com/xlxsui/gfx100s-firmware/tree/a9fa3772e30668c536f64504c5a808e003097703) 的结构；不移植 100S 机身地址。可按[上游 NOTICE](https://github.com/GrauArchive/GFX50SII-800T/blob/main/NOTICE.md)核实许可、对应源码、署名及再分发权利。
 4. 建议 Python 3.10+、NumPy、Keystone、Capstone、PyELFTools、Unicorn 2.1.4、GNU ARM assembler/linker（或核实兼容的同码工具）、合法模拟器，以及相关模块输入。历史 R23 解析需要 LZ4，新 A12U 差分本身不压缩。不要使用 `python -O`。所有输入必须在隔离本地目录，工具只操作本地副本。
 
@@ -51,12 +55,12 @@
 | A03–A06 原生菜单 | [source/menu_bootstrap/build_menu_a06.py](source/menu_bootstrap/build_menu_a06.py) | 提供原生ID、漏光父子菜单、返回焦点和缓存历史构建链；使用合法本地 A02 RAM 运行，实际四个阶段 SHA-256 全部与历史一致。A03 不再依赖旧特效镜像，菜单描述符由源码自建。先按 [startup_bootstrap](source/startup_bootstrap/README.md) 用合法 DAT/R23 与固定上游资料重建 A02；本次路径已实际桌面重跑。 |
 | A07 独立色彩库 | `source/a07/build_a07_core.py`、`build_a07_sd.py`、`boot_scan_build_alt_stage.py`；保留编号文件路径与原厂事务流程 | 需要合法原厂、R23、按上列已验证链重建 A06 RAM，以及用户自己合法取得的资源映射/图标/文本元数据，旧测试 seed LUT 不分发；原历史 seed SHA256 d942ebcda1bf352bf2bd339069ccad3a9674d47ba0e941dfc358738c65841ffd。使用自己生成的 identity seed 会改变目标，属于独立候选，不再声称匹配旧最终 hash。 |
 | A08 边框 | `source/a08/build_a08.py` | 已补充项目原始边框/日期 C、字体掩模、链接布局及早期 Stage2 构建源码，见 `source/effects/border/` 和 `stage2_*`。旧 no-effects 和阶段镜像仍由合法本地重建；支持已验收 L4:3 JPEG、横竖自适应、黑色120风格，不修改RAW。 |
-| A09 日期、黑柔、红色漏光 | `source/a09/build_date_bm.py`、`build_a09.py` | 历史 A08 目标 RAM SHA 20d870855b6fc621c5d66ef8beb6c1b0294661a719646df3ab97b736fed3e7f1；已补充项目原始日期/边框和旧管线守卫源码、GPL-2.0-only 黑柔模块独立构建器（396B已精确复核）。现行漏光的第三方衍生引擎、响应表/ELF受其他机型原项目授权限制，不分发；已补充独立历史 GFX 漏光原型和替代方向，需重新完成稳定效果验证。日期使用拍摄日期和正确方向；黑柔仅清晰度-4；漏光只有红色、柔边及受保护区域。 |
+| A09 日期、黑柔、红色漏光 | `source/a09/build_date_bm.py`、`build_a09.py` | 历史 A08 目标 RAM SHA 20d870855b6fc621c5d66ef8beb6c1b0294661a719646df3ab97b736fed3e7f1；已补充项目原始日期/边框和旧管线守卫源码、GPL-2.0-only 黑柔模块独立构建器（396B已精确复核）。现行红色漏光在上游 Xp3 EROS 成果上适配，第三方衍生引擎、响应表/ELF受其他机型原项目授权限制，不分发、不要求 Codex 下载或重建受限实现；已补充独立历史 GFX 漏光原型和替代方向，需重新完成稳定效果验证。日期使用拍摄日期和正确方向；黑柔仅清晰度-4；漏光只有红色、柔边及受保护区域。 |
 | A11 固定未压缩启动 | `source/a11/` | 使用合法 R23 头部/原厂恢复链，独立差分 gate；禁止将压缩启动实验混入。|
 | A12 菜单/缓存 | `source/a12/menu_root.py` | 历史菜单位置参考；补充 `source/effects/a12*` 的回退、弹窗焦点、A12S2真实调用路径源脚本。漏光缓存区域和实际JPEG写出仍须验收。 |
 | A12U 用户设置 | `source/a12u/user_settings.py`、`pack.py` | 接续独立恢复的 A12S2 与旧一级菜单 helper；旧 A12S2 RAM SHA 22063ad8239d72a9461398ae9cd7cdd5777544d133f72091d68145770f6fda43，目标 A12U RAM SHA 3034be74c04a579a6fa2676c041a30e1de7032e8ab27b237d33119927c4828a5。 |
 | IQ 快捷与 FN | `source/shortcuts/build_iq.py`、`fix_fn.py`、`build_exit.py`，各 `pack_*.py` | IQ 先生成历史带开关版本；再按实际 FN 描述符 0x150ED04、原厂事件路径修正 FN，区分普通胶片模拟，确认与取消、父菜单退出不互相污染。历史 IQ RAM b01f2726be9d5145f3091bce1c00c21436ae9aef3cfb928d78eb1bb8f9fb8cf0；FN 修复 RAM 5fd554181bd33c0efa9d1f5bedd5ee62186fd6a10171fe13a4a70f2e6c95ef1c；FN 退出 RAM e3d725ce695ecb965546e657d556237e5459565400897f86ca895785224e195f。 |
-| 银盐颗粒 | `source/grain/build_grain_menu.py`、`link_native_grain.py`、`pack_trial.py` | 复用原厂颗粒参数管线，菜单关/细柔/电影/粗粒/重度，独立状态，默认关。公开的 fit-parameters.json 仅为本项目独立研究拟合出的四档终端参数（small、large、knots、coefficients），不含原厂表、原始样片或目标/实测校准数据。按 link_native_grain.py 期望的本地 ../grain-reuse/native-fit-results.json 路径复制后运行；底包参数128B与公开参数编组实测完全一致。Q7空间系数使用源码明确写出的历史小/大参数；独立新算法需要重新验证。 |
+| 银盐颗粒 | `source/grain/build_grain_menu.py`、`link_native_grain.py`、`pack_trial.py` | 借鉴 Xp3 EROS 银盐颗粒效果研究并适配50S II，复用原厂颗粒参数管线，菜单关/细柔/电影/粗粒/重度，独立状态，默认关。公开的 fit-parameters.json 仅为本项目对相关研究进行本机适配、重新拟合所得四档终端参数（small、large、knots、coefficients），不含原厂表、原始样片或目标/实测校准数据。按 link_native_grain.py 期望的本地 ../grain-reuse/native-fit-results.json 路径复制后运行；底包参数128B与公开参数编组实测完全一致。Q7空间系数使用源码明确写出的历史小/大参数；独立新算法需要重新验证。 |
 | 最终 LT 固定开启、黑柔60% | [rebuild_a12u.py](rebuild_a12u.py) | 移除旧 LT 开关、保护普通菜单与状态、将既有黑柔响应从中调50%平滑增至最高亮区60%。基于指定前一配对实际逐字节重建成功，见第4节。|
 
 面向新实现时，[BUILD_PROMPT 第8A节](../BUILD_PROMPT.md#8a-底包独立构建流程给-codex-的第二阶段工程任务) 给出历史资源布局和受控写入/回退要求；本次源码中另外提供了项目实际注入逻辑。**没有合法 A02、历史效果资源、A12S2阶段输入等资源时，这条从DAT和R23到整套历史A12U的链尚不闭合。** 如果你要的是功能等效的新底包，可从公开规格独立生成 identity seed、独立实现光学曲线及参数、编译自己的资源和模块，再重复静态/ARM/原生/真机四级验收；不能以历史目标哈希替代真实新构建结果。这个独立方案尚未验证到直接上机。
@@ -105,7 +109,7 @@ python camera/audit_arm.py --pair ./a12u-final-local --dat ./GXUP0005.DAT --out 
   
   这一局部演示已重跑黄金向量哈希，与已公开规格一致；它不是替换底包内私有 seed 并据此宣布真机兼容的方案。
 
-首次部署仅在独立确认底包实际适用于该机后，备份并在备用卡手动部署已验收双文件及完整 GFXLUT 目录，日常只换完整色表目录；不把原始固件升级文件或旧 FFMOD.CFG 混入，不自动写卡，不刷机。IQ/Fn 胶片列表移动到 LT 项右键进入自定义库；仅在明确确认时提交，取消/左退保持原有表。缺失或坏索引须保留当前有效状态或隐藏库。
+首次部署仅在独立确认底包实际适用于该机后，备份并在备用卡手动部署已验收双文件及完整 GFXLUT 目录，日常只换完整色表目录；不把原始固件升级文件或旧 FFMOD.CFG 混入，不自动写卡、不执行固件刷写。内存启动设计也不保证故障时无损恢复或保修不受影响。IQ/Fn 胶片列表移动到 LT 项右键进入自定义库；仅在明确确认时提交，取消/左退保持原有表。缺失或坏索引须保留当前有效状态或隐藏库。
 
 ## 6. 最终验收
 
