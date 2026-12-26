@@ -2,7 +2,7 @@
 
 > 供 Codex 等编程工具恢复、独立实现和验证。只适用于 FUJIFILM GFX 50S II 原厂 V2.12。原创文档按 CC BY-NC-SA 4.0；源码及第三方各自授权，见 [README](../README.md) 和 [source/README.md](source/README.md)。
 
-## 必做第一步：自行获取原厂 DAT，再交给 Codex
+## 相机端前置条件：核对权限并自行准备原厂 DAT
 
 **本项目不提供原厂 DAT。** 只有确认本次研究以及向第三方提供文件具备合法权利依据时，才请机主自行进入[富士官网 GFX 50S II 固件页面](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx50s-ii/)，按适用许可获取指定原厂 V2.12 `GXUP0005.DAT`，阅读下载条款并保存本地后，把允许提供的路径或合法本地文件及授权操作范围交给 Codex；另提供合法匹配的旧 R23 RC1 构建资料。不能让 Codex 从本仓库下载不存在的 OEM 文件，也不能用其他机型/固件替换。完整哈希见第1节；权限或哈希未核对则停止相机端任务。
 
