@@ -1,0 +1,115 @@
+{
+  "provenance": "Stored measured controlled ARM output from final stable camera pair before public source excerpt; not rerun while preparing this publication.",
+  "modeled_limit": "ROM/SD controller controlled interfaces; physical hardware bringup not modeled.",
+  "results": [
+    {
+      "case": "contiguous",
+      "pc": "0x5000000",
+      "byte_exact": true,
+      "sha256": "fd7f3e9038ef3efb1dc22fc834bc937bc10905073e649211c43370df45faeff0",
+      "full_RAM_byte_exact": true,
+      "full_RAM_sha256": "2e06259740cfece0bd91fa4456c1e6112cdd1479014e81796fd4846f27c518ff",
+      "stock_return_sha256": "693ec9576a2f5dd7579699d32606d3b9e309c09e9cae553d07329df2afa5042d",
+      "independent_python_overlay_matches_ARM": true,
+      "trace": [
+        "mount",
+        "open",
+        "close"
+      ],
+      "controller_commands": 4,
+      "controller_sectors": 578,
+      "internal_reads": 147,
+      "internal_bytes": 18548352,
+      "scope": "actual same ARM SD+raw stage, controlled controller/ROM read; hardware bringup 0x100 to hook explicitly not modeled"
+    },
+    {
+      "case": "fragmented",
+      "pc": "0x5000000",
+      "byte_exact": true,
+      "sha256": "fd7f3e9038ef3efb1dc22fc834bc937bc10905073e649211c43370df45faeff0",
+      "full_RAM_byte_exact": true,
+      "full_RAM_sha256": "2e06259740cfece0bd91fa4456c1e6112cdd1479014e81796fd4846f27c518ff",
+      "stock_return_sha256": "693ec9576a2f5dd7579699d32606d3b9e309c09e9cae553d07329df2afa5042d",
+      "independent_python_overlay_matches_ARM": true,
+      "trace": [
+        "mount",
+        "open",
+        "close"
+      ],
+      "controller_commands": 8,
+      "controller_sectors": 578,
+      "internal_reads": 147,
+      "internal_bytes": 18548352,
+      "scope": "actual same ARM SD+raw stage, controlled controller/ROM read; hardware bringup 0x100 to hook explicitly not modeled"
+    },
+    {
+      "case": "fallback",
+      "pc": "0x5000000",
+      "byte_exact": true,
+      "sha256": "fd7f3e9038ef3efb1dc22fc834bc937bc10905073e649211c43370df45faeff0",
+      "full_RAM_byte_exact": true,
+      "full_RAM_sha256": "2e06259740cfece0bd91fa4456c1e6112cdd1479014e81796fd4846f27c518ff",
+      "stock_return_sha256": "693ec9576a2f5dd7579699d32606d3b9e309c09e9cae553d07329df2afa5042d",
+      "independent_python_overlay_matches_ARM": true,
+      "trace": [
+        "mount",
+        "open",
+        "close"
+      ],
+      "controller_commands": 0,
+      "controller_sectors": 0,
+      "internal_reads": 147,
+      "internal_bytes": 18548352,
+      "scope": "actual same ARM SD+raw stage, controlled controller/ROM read; hardware bringup 0x100 to hook explicitly not modeled"
+    },
+    {
+      "case": "missing",
+      "pc": "0xfff14000",
+      "trace": [
+        "mount",
+        "open",
+        "error:0x301"
+      ],
+      "controller_commands": 0,
+      "controller_sectors": 0
+    },
+    {
+      "case": "short",
+      "pc": "0xfff14000",
+      "trace": [
+        "mount",
+        "open",
+        "error:0x400"
+      ],
+      "controller_commands": 0,
+      "controller_sectors": 0
+    },
+    {
+      "case": "corrupt",
+      "pc": "0xfff14000",
+      "trace": [
+        "mount",
+        "open",
+        "close",
+        "error:0x700"
+      ],
+      "controller_commands": 5,
+      "controller_sectors": 1146
+    },
+    {
+      "case": "bad_stock",
+      "pc": "0x5000000",
+      "byte_exact": true,
+      "sha256": "fd7f3e9038ef3efb1dc22fc834bc937bc10905073e649211c43370df45faeff0",
+      "stock_corruption_rejected_before_delta": true,
+      "trace": [
+        "mount",
+        "open",
+        "close",
+        "inner_error:0x5000900"
+      ],
+      "controller_commands": 4,
+      "controller_sectors": 578
+    }
+  ]
+}
