@@ -4,9 +4,11 @@ from unicorn import *
 from unicorn import arm_const as a
 import struct,zlib,hashlib,json,time
 import argparse
-from rebuild_a12u import parse_records, validate_pair, sha as sha256
+from rebuild_a12u import parse_records, validate_pair, FIXED, FINAL, sha as sha256
 def profile_for_pair(init,boot):
- validate_pair(init,boot)
+ digest=validate_pair(init,boot,(FIXED,FINAL))
+ if digest==FIXED:
+  return {"name":"A12U fixed LT, before blackmist taper", "ram":"7d109ccc6141daf14903681de1e67c0cd4d8d9f2a79a814a03b48f8d6bc11729"}
  return {"name":"A12U stable 2026-12-26", "ram":"2e06259740cfece0bd91fa4456c1e6112cdd1479014e81796fd4846f27c518ff"}
 if not __debug__: raise RuntimeError("Do not disable assertions")
 parser=argparse.ArgumentParser(description="Read-only same ARM boot verification; no physical camera or SD writes")
@@ -14,6 +16,7 @@ parser.add_argument("--pair",type=Path,required=True)
 parser.add_argument("--dat",type=Path,required=True)
 parser.add_argument("--out",type=Path,required=True)
 parser.add_argument("--modes",nargs="+",default=["contiguous","fragmented","fallback","missing","short","corrupt","bad_stock"])
+parser.add_argument("--save-restored",action="store_true",help="Save PRIVATE restored RAM for local packing; never distribute this output")
 args=parser.parse_args()
 root=args.pair
 args.out.mkdir(parents=True,exist_ok=False)
@@ -133,6 +136,7 @@ def run(mode):
   res.update(stock_return_sha256=base_hash,independent_python_overlay_matches_ARM=True)
   if mode=='contiguous':
    (args.out/'preoverlay.bin').write_bytes(pre[0])
+   if args.save_restored: (args.out/'restored.bin').write_bytes(restored)
 
  else:
   assert mode in ('corrupt','short','missing') and any(x.startswith('error:') for x in trace),res
@@ -140,3 +144,4 @@ def run(mode):
 
 res=[run(m) for m in args.modes]
 (args.out/'arm-results.json').write_text(json.dumps(res,indent=2))
+
