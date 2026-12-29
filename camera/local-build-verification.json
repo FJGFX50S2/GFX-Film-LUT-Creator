@@ -1,0 +1,116 @@
+{
+  "scope": "exact final stage only; controlled ARM, not physical camera or DAT-only build",
+  "initial_pair_sha": [
+    "d33332b6738b266e958f4f3e25b4177e797fc5bd8ef89bc8c52ed8e0f145b8a7",
+    "56e07da753abc98e3c7a2b7a2709c9fccb154226aaa2521a3394aad04a230c42"
+  ],
+  "fixed_RAM_sha": "7d109ccc6141daf14903681de1e67c0cd4d8d9f2a79a814a03b48f8d6bc11729",
+  "target_RAM_sha": "2e06259740cfece0bd91fa4456c1e6112cdd1479014e81796fd4846f27c518ff",
+  "records": 1318,
+  "delta_size": 237072,
+  "FFINIT": {
+    "length": 43112,
+    "sha256": "52e78e98eb6ad602a6fd78a84a40be2bb7901dc7cd43ec1eee79bc1f65027161"
+  },
+  "FFBOOT": {
+    "length": 294912,
+    "sha256": "fd7f3e9038ef3efb1dc22fc834bc937bc10905073e649211c43370df45faeff0",
+    "crc32": "02100145"
+  },
+  "fixed_ARM": [
+    {
+      "case": "contiguous",
+      "trace": [
+        "mount",
+        "open",
+        "close"
+      ],
+      "pc": "0x5000000",
+      "seconds": 0.092,
+      "ROM_reads": [
+        [
+          0,
+          4096
+        ]
+      ],
+      "controller_commands": 4,
+      "controller_sectors": 578,
+      "status_words": [
+        2,
+        0,
+        4,
+        568,
+        1,
+        0,
+        1,
+        2422652899
+      ],
+      "byte_exact": true,
+      "sha256": "56e07da753abc98e3c7a2b7a2709c9fccb154226aaa2521a3394aad04a230c42",
+      "full_RAM_byte_exact": true,
+      "full_RAM_sha256": "7d109ccc6141daf14903681de1e67c0cd4d8d9f2a79a814a03b48f8d6bc11729",
+      "first_stage_seconds": 0.0038099459998193197,
+      "internal_load_seconds": 22.099220466000133,
+      "internal_reads": 147,
+      "internal_bytes": 18548352,
+      "scope": "actual same ARM SD+raw stage, controlled controller/ROM read; hardware bringup 0x100 to hook explicitly not modeled",
+      "stock_return_sha256": "693ec9576a2f5dd7579699d32606d3b9e309c09e9cae553d07329df2afa5042d",
+      "independent_python_overlay_matches_ARM": true
+    }
+  ],
+  "final_ARM": [
+    {
+      "case": "contiguous",
+      "trace": [
+        "mount",
+        "open",
+        "close"
+      ],
+      "pc": "0x5000000",
+      "seconds": 0.049,
+      "ROM_reads": [
+        [
+          0,
+          4096
+        ]
+      ],
+      "controller_commands": 4,
+      "controller_sectors": 578,
+      "status_words": [
+        2,
+        0,
+        4,
+        568,
+        1,
+        0,
+        1,
+        34603333
+      ],
+      "byte_exact": true,
+      "sha256": "fd7f3e9038ef3efb1dc22fc834bc937bc10905073e649211c43370df45faeff0",
+      "full_RAM_byte_exact": true,
+      "full_RAM_sha256": "2e06259740cfece0bd91fa4456c1e6112cdd1479014e81796fd4846f27c518ff",
+      "first_stage_seconds": 0.0020912030001909443,
+      "internal_load_seconds": 25.610271830999864,
+      "internal_reads": 147,
+      "internal_bytes": 18548352,
+      "scope": "actual same ARM SD+raw stage, controlled controller/ROM read; hardware bringup 0x100 to hook explicitly not modeled",
+      "stock_return_sha256": "693ec9576a2f5dd7579699d32606d3b9e309c09e9cae553d07329df2afa5042d",
+      "independent_python_overlay_matches_ARM": true
+    }
+  ],
+  "physical_camera": "NOT RUN",
+  "full_chain_from_DAT_only": "NO-GO",
+  "date": "2026-12-29",
+  "python": "3.12",
+  "unicorn": "2.1.4",
+  "comparison_to_archived_pair": "FFINIT and FFBOOT both byte-for-byte equal; cmp exit 0 each",
+  "preflight_no_write_tests": {
+    "wrong_pair": "PASS rejected, no output",
+    "missing_prior": "PASS rejected, no output",
+    "missing_authorized_flag": "PASS rejected, no output",
+    "existing_output": "PASS refused to overwrite"
+  },
+  "stage_checker": "A07 three local metadata files hash pass, missing inputs correctly report NO-GO",
+  "new_wrapper_full_seven_mode_run": "NOT RUN; the two contiguous runs above executed"
+}
