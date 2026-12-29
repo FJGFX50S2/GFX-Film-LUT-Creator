@@ -1,0 +1,170 @@
+{
+  "scope": "Historical local input inventory; file hashes and path names only. No OEM bytes or LUT assets. Stage working roots differ; never assume all input paths coexist.",
+  "stages": {
+    "A07-core": {
+      "source": "source/a07/build_a07_core.py",
+      "inputs": [
+        {
+          "path": "A06-ram.bin",
+          "size": 69451776,
+          "sha256": "603bf6590bdd8ab2fa899e16f7f96046731f0f437e536d6042693fc2372bc3bb"
+        },
+        {
+          "path": "stock-app.bin",
+          "size": 69451776
+        },
+        {
+          "path": "r23-app.bin",
+          "size": 69451776
+        },
+        {
+          "path": "lt-input/priorboot/catalog-24/catalog-luts.bin",
+          "min_size": 32768,
+          "prefix_size": 32768,
+          "prefix_sha256": "d942ebcda1bf352bf2bd339069ccad3a9674d47ba0e941dfc358738c65841ffd"
+        },
+        {
+          "path": "lt-input/dual/ra-spc-menu-manifest.json",
+          "size": 5048,
+          "sha256": "1b894f7cb12a0b6af761c6dfe897d2cd6520c702e19704a1001f2d71d00b4ed4"
+        },
+        {
+          "path": "lt-input/native/film-meta-align.json",
+          "size": 18573,
+          "sha256": "c44f96548d8f312597cc441638854c18651747ba1c6df98593d0d2fd473b6618"
+        },
+        {
+          "path": "lt-input/integ/lt-icon-patches.json",
+          "size": 13651,
+          "sha256": "46a35aa6167225acaedb6eadc2b190176581422065157d64382ef31d89c923e5"
+        }
+      ],
+      "output_sha256": "d381362bdfdee96438d2e42ec0cc0a6ab63b3ce8ff5541af1cd3147d2e880831"
+    },
+    "A07-sd": {
+      "source": "source/a07/build_a07_sd.py",
+      "inputs": [
+        {
+          "path": "A07-static.bin",
+          "size": 69451776,
+          "sha256": "d381362bdfdee96438d2e42ec0cc0a6ab63b3ce8ff5541af1cd3147d2e880831"
+        },
+        {
+          "path": "lt-input/integ/lt-icon-patches.json",
+          "size": 13651,
+          "sha256": "46a35aa6167225acaedb6eadc2b190176581422065157d64382ef31d89c923e5"
+        },
+        {
+          "path": "lt-input/priorboot/boot_scan_build_alt_stage.py",
+          "size": 9721,
+          "sha256": "37167dce47804bf44b3da2ed2ace05e4789cf45d1f2b46b9abf4bf9e66d7f3bb"
+        }
+      ],
+      "output_sha256": "ff995c7685e7148a4bebac8f64583c26aad2779480641db53537cdabc668becb"
+    },
+    "A08": {
+      "source": "source/a08/build_a08.py",
+      "inputs": [
+        {
+          "path": "A07-sd.bin",
+          "size": 69451776,
+          "sha256": "ff995c7685e7148a4bebac8f64583c26aad2779480641db53537cdabc668becb"
+        },
+        {
+          "path": "old-border.bin",
+          "sha256": "63d0d75395842e0039634439ce619044efca763651e9140b1df0dbce60d033fc"
+        },
+        {
+          "path": "old-noeffects.bin"
+        },
+        {
+          "path": "stock-app.bin",
+          "size": 69451776
+        }
+      ],
+      "output_sha256": "20d870855b6fc621c5d66ef8beb6c1b0294661a719646df3ab97b736fed3e7f1"
+    },
+    "A09-date-bm": {
+      "source": "source/a09/build_date_bm.py",
+      "inputs": [
+        {
+          "path": "A08-border.bin",
+          "size": 69451776,
+          "sha256": "20d870855b6fc621c5d66ef8beb6c1b0294661a719646df3ab97b736fed3e7f1"
+        },
+        {
+          "path": "old-f1.bin"
+        },
+        {
+          "path": "old-f3.bin"
+        },
+        {
+          "path": "old-f3-bm.bin"
+        },
+        {
+          "path": "stock-app.bin",
+          "size": 69451776
+        }
+      ],
+      "output_sha256": "f3bd95c309f0eec6c7dd894481da079bb2244461aaa2e2173e48edb178dcf275"
+    },
+    "A09-effects": {
+      "source": "source/a09/build_a09.py",
+      "inputs": [
+        {
+          "path": "A09-date-bm.bin",
+          "size": 69451776,
+          "sha256": "f3bd95c309f0eec6c7dd894481da079bb2244461aaa2e2173e48edb178dcf275"
+        },
+        {
+          "path": "stock-app.bin",
+          "size": 69451776
+        },
+        {
+          "path": "old-f3-leak-bm.bin",
+          "note": "restricted derivative source/image; independent lawful replacement and revalidation required if unavailable"
+        }
+      ],
+      "output_sha256": "9e141992608655e204d18b6831f359c08dd776cb5d96d726e97e6931fb3a29e3"
+    },
+    "A12-root": {
+      "source": "source/a12/menu_root.py",
+      "inputs": [
+        {
+          "path": "baseline-r2.bin",
+          "sha256": "a1dd5a78edf0937bb45d8a4a432205d9462cd2aec735274a5241c67fb7abeef7"
+        }
+      ],
+      "output_sha256": "29d471cd2d963d4efe5ac8b8d7b1db47b455f44ee9632bb8f4c0865c9e02c19e"
+    },
+    "A12S2": {
+      "source": "source/effects/a12* historical routes",
+      "inputs": [
+        {
+          "path": "menu-root/candidate.bin",
+          "sha256": "41e45ccdfa5a6e9c1366d8f63f5eb5e5864502b5fd6a644cbefee2ab8246b3e8"
+        },
+        {
+          "path": "tracecommit/callsites.json"
+        }
+      ],
+      "output_sha256": "22063ad8239d72a9461398ae9cd7cdd5777544d133f72091d68145770f6fda43"
+    },
+    "A12U-user": {
+      "source": "source/a12u/user_settings.py",
+      "inputs": [
+        {
+          "path": "realleft/package/integrated-restored.bin",
+          "size": 69451776,
+          "sha256": "22063ad8239d72a9461398ae9cd7cdd5777544d133f72091d68145770f6fda43"
+        },
+        {
+          "path": "A12Rlab/candidate/integrated-restored.bin",
+          "size": 69451776,
+          "sha256": "52ee161940326a9ac46a33a63c8f98ad1a2befc8796da955ce1bdb3e7b15c6a6"
+        }
+      ],
+      "output_sha256": "3034be74c04a579a6fa2676c041a30e1de7032e8ab27b237d33119927c4828a5"
+    }
+  }
+}
