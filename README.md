@@ -19,6 +19,7 @@
 
 **[查看新增功能与胶片库流程演进](docs/A12U-2026-12-26.md)**  
 **[查看默认底包 AI 构建任务与真实源代码](camera/BUILD_A12U.md)**  
+**[2026-12-29 新增：本地生成、封装与逐阶段缺项检查](camera/LOCAL_BUILD.md)**（需合法 DAT 与匹配前置配对，非 DAT-only）  
 **[查看独立色彩库格式源码摘录](examples/gfxlut_v2.py)**  
 **[查看 A01/A02 本地历史启动构建链](camera/source/startup_bootstrap/README.md)**  
 **[查看 A03–A06 原生菜单完整阶段重建链](camera/source/menu_bootstrap/README.md)**  
