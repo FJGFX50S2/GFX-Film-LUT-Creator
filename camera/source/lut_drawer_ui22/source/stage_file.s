@@ -1,0 +1,71 @@
+/* Independent UI04 helper: same R22 path, native read calls, fixed size, table node range and CRC, but DOES NOT commit.
+   r0 zero-based index, returns 1 only for validated 32768-byte table at existing R22 scratch 0x827020. */
+push {r4-r8,lr}
+mov r8,r0
+ldr r4,=0x88e000
+ldr r5,[r4]
+cmp r8,r5
+bhs no
+cmp r5,#24
+bhi no
+add r4,r4,#32
+add r4,r4,r8,lsl #5
+ldr r7,[r4,#24]
+add r5,r8,#1
+ldr r0,=0x88e540
+mov r6,#48
+cmp r5,#10
+addhs r6,r6,#1
+subhs r5,r5,#10
+cmp r5,#10
+addhs r6,r6,#1
+subhs r5,r5,#10
+strb r6,[r0,#13]
+add r5,r5,#48
+strb r5,[r0,#14]
+mov r1,#0
+bl #0x12b655c
+cmp r0,#0
+beq no
+mov r4,r0
+movw r1,#0x8001
+ldr r2,=0x827020
+bl #0x12b66c4
+mov r5,r0
+mov r0,r4
+mov r1,#0
+mov r2,#0
+bl #0x12b6658
+cmp r0,#0
+bne no
+cmp r5,#0x8000
+bne no
+ldr r4,=0x827020
+mov r5,#4096
+validate:
+ldrh r6,[r4]
+cmp r6,#4096
+bhs no
+ldrh r6,[r4,#2]
+cmp r6,#4096
+bhs no
+ldrh r6,[r4,#4]
+cmp r6,#4096
+bhs no
+ldrh r6,[r4,#6]
+cmp r6,#0
+bne no
+add r4,r4,#8
+subs r5,r5,#1
+bne validate
+ldr r0,=0x827020
+mov r1,#0x8000
+bl #0x88e700
+cmp r0,r7
+bne no
+mov r0,#1
+pop {r4-r8,pc}
+no:
+mov r0,#0
+pop {r4-r8,pc}
+.ltorg
