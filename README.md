@@ -37,6 +37,12 @@
 **[R22 原创触摸源码](camera/source/touch_r22/README.md)**  
 **[UI22 实时抽屉源码](camera/source/lut_drawer_ui22/README.md)**
 
+## 2027-01-02：机内 RAW 转换 LT-only（LAB03）
+
+机主已真机确认：同一彩色 RAF 选择 TRI-X 400 自定义 LT（本轮指定100%）后，机内 RAW 转换预览及保存文件均为黑白；再选择原厂 PROVIA 恢复彩色。此项独立回放适配不改原始 RAF，不改变原厂拍摄与抽屉入口。其余色表、浓度及长期稳定性仍需逐项验收。2027-01-02 更新仅公开原创局部适配源码和验证方法，需要合法自备确切历史本地输入，不提供相机二文件或完整私有底包。
+
+**[机内 RAW 转换 LT-only 源码与使用说明](camera/source/raw_conversion_lt_lab03/README.md)**
+
 ## 最新桌面构建 AI 提示词（2.0.18）
 
 **[查看完整构建提示词 / Build Prompt](BUILD_PROMPT.md)**
